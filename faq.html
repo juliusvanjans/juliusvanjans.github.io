@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koko Player — FAQ</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="aero-nav-wrap">
+    <nav class="aero-nav">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Koko Player">
+        <span data-brand>Koko Player</span>
+      </a>
+      <button class="nav-toggle" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="playlists.html">Manage Playlists</a>
+        <a href="activate.html">Activate</a>
+        <a href="reseller.html">Reseller</a>
+        <a href="faq.html" class="active">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="page-header">
+      <div class="pill-badge">❓ Help &amp; Answers</div>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about installing Koko Player, pairing your MAC, and managing playlists.</p>
+    </section>
+
+    <section class="faq-grid">
+      <div class="glass-card faq-item">
+        <h3>Does Koko Player include channels or movies?</h3>
+        <p>No. Koko Player is strictly a media player application. We do not provide, host, or sell any TV channels, playlists, or streaming subscriptions. You must add your own M3U or Xtream Codes playlist.</p>
+      </div>
+
+      <div class="glass-card faq-item">
+        <h3>How does the 7-Day Free Trial work?</h3>
+        <p>When you open Koko Player on a new device, a 7-day free trial begins automatically with full access to every feature. After 7 days, you can activate a 1-Year or Lifetime license on the <a href="activate.html" style="color:var(--emerald);font-weight:700;">Activate</a> page.</p>
+      </div>
+
+      <div class="glass-card faq-item">
+        <h3>Where do I find my MAC Address and Device Key?</h3>
+        <p>Open Koko Player on your device and go to the <strong>Activation / Device Info</strong> screen. You will see your unique MAC Address and 6-Digit Device Key to use on the <a href="playlists.html" style="color:var(--emerald);font-weight:700;">Manage Playlists</a> page.</p>
+      </div>
+
+      <div class="glass-card faq-item">
+        <h3>How do I install on Amazon Firestick with Downloader?</h3>
+        <p>Install the <strong>Downloader</strong> app from the Amazon Appstore on your Firestick, enable Apps from Unknown Sources in Fire TV Settings, and enter the Downloader Short Code listed on our <a href="apps.html" style="color:var(--emerald);font-weight:700;">Apps</a> page.</p>
+      </div>
+
+      <div class="glass-card faq-item">
+        <h3>Can I become a reseller or partner?</h3>
+        <p>Yes! Partners get a referral link, automatic commission tracking, and a self-service credit panel on our <a href="reseller.html" style="color:var(--emerald);font-weight:700;">Reseller</a> portal.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aero-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong data-brand>Koko Player</strong> • <span id="footer-merchant-name">Parasyte Inn</span>. Media player only — no content or playlists provided.</span>
+      <div class="footer-links">
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-launcher" type="button" onclick="toggleChatWidget()" title="Live Chat">💬</button>
+  <div class="chat-widget" id="chat-widget">
+    <div class="chat-head">
+      <span>💬 Koko Player Support</span>
+      <button type="button" onclick="toggleChatWidget()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg system">Didn't find your answer? Ask us directly here!</div>
+    </div>
+    <form class="chat-foot" onsubmit="sendLiveChatMessage(event)">
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-visitor-name" placeholder="Name" style="padding:7px 10px;font-size:12.5px;">
+        <input class="aero-input" id="chat-visitor-mac" placeholder="MAC (optional)" style="padding:7px 10px;font-size:12.5px;">
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-input" placeholder="Type a message..." style="padding:8px 10px;font-size:13px;" required>
+        <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koko Player — Smart Media Player &amp; MAC Playlist Portal</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="aero-nav-wrap">
+    <nav class="aero-nav">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Koko Player">
+        <span data-brand>Koko Player</span>
+      </a>
+      <button class="nav-toggle" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="playlists.html">Manage Playlists</a>
+        <a href="activate.html">Activate</a>
+        <a href="reseller.html">Reseller</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main compact-home">
+    <section class="home-hero">
+      <div class="pill-badge">🌿 7-Day Free Trial • No Account Needed</div>
+      <h1>Your Playlists, <span>Purely Played.</span></h1>
+      <p>Fast, crystal-clear media player for your own Xtream Codes and M3U playlists—with instant MAC pairing, global search, EPG &amp; catchup, and smart subtitles.</p>
+      <div class="hero-actions">
+        <a href="apps.html" class="btn btn-primary">⬇ Download Apps</a>
+        <a href="playlists.html" class="btn btn-glass">📺 Manage Playlists</a>
+      </div>
+    </section>
+
+    <div class="device-strip">
+      <span class="device-chip">🪟 Windows</span>
+      <span class="device-chip">🔥 Amazon Firestick</span>
+      <span class="device-chip">🤖 Android TV</span>
+      <span class="device-chip">📺 Samsung TV</span>
+      <span class="device-chip">🌐 LG webOS</span>
+    </div>
+
+    <section class="feature-grid-4">
+      <div class="feature-box">
+        <div class="feature-icon">🔑</div>
+        <h3>MAC Portal</h3>
+        <p>Pair your TV or PC in seconds with your unique MAC Address and 6-digit Device Key.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🔍</div>
+        <h3>Global Search</h3>
+        <p>Search across all Live TV channels, Movies, and Series instantly from one bar.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">💬</div>
+        <h3>Multi-Subtitles</h3>
+        <p>Built-in subtitle tracks plus instant multi-language subtitle support while watching.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">✨</div>
+        <h3>7-Day Free Trial</h3>
+        <p>Try every feature free for 7 days, then activate 1-Year or Lifetime anytime.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aero-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong data-brand>Koko Player</strong> • <span id="footer-merchant-name">Parasyte Inn</span>. Media player only — no content or playlists provided.</span>
+      <div class="footer-links">
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-launcher" type="button" onclick="toggleChatWidget()" title="Live Chat">💬</button>
+  <div class="chat-widget" id="chat-widget">
+    <div class="chat-head">
+      <span>💬 Koko Player Support</span>
+      <button type="button" onclick="toggleChatWidget()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg system">Hi! Ask us anything about setup, Downloader codes, or activation.</div>
+    </div>
+    <form class="chat-foot" onsubmit="sendLiveChatMessage(event)">
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-visitor-name" placeholder="Name" style="padding:7px 10px;font-size:12.5px;">
+        <input class="aero-input" id="chat-visitor-mac" placeholder="MAC (optional)" style="padding:7px 10px;font-size:12.5px;">
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-input" placeholder="Type a message..." style="padding:8px 10px;font-size:13px;" required>
+        <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

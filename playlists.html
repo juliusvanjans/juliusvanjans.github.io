@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koko Player — Manage Playlists</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="aero-nav-wrap">
+    <nav class="aero-nav">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Koko Player">
+        <span data-brand>Koko Player</span>
+      </a>
+      <button class="nav-toggle" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="playlists.html" class="active">Manage Playlists</a>
+        <a href="activate.html">Activate</a>
+        <a href="reseller.html">Reseller</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="page-header">
+      <div class="pill-badge">📺 MAC Device Portal</div>
+      <h1>Manage Your Playlists</h1>
+      <p>Enter the MAC Address and 6-Digit Device Key shown on your Koko Player app to add or remove playlists remotely.</p>
+    </section>
+
+    <section id="portal-login-box" class="glass-card portal-center">
+      <div id="portal-login-err" class="alert-err"></div>
+      <div class="field-group">
+        <label class="field-label" for="portal-mac">MAC Address</label>
+        <input class="aero-input" id="portal-mac" placeholder="e.g. AA:BB:CC:11:22:33" autocomplete="off">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="portal-dkey">Device Key (6 Digits)</label>
+        <input class="aero-input" id="portal-dkey" placeholder="e.g. 482910" autocomplete="off">
+      </div>
+      <button id="btn-portal-login" class="btn btn-primary" style="width:100%;" type="button" onclick="portalSignIn()">Sign In to Device</button>
+      <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted);text-align:center;">
+        Need to activate your device? <a href="activate.html" style="color:var(--emerald);font-weight:700;">Go to Activate →</a>
+      </p>
+    </section>
+
+    <section id="portal-dashboard-box" class="glass-card portal-wide" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;">Connected Device</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+            <strong id="portal-active-mac" style="font-family:Consolas,monospace;font-size:18px;">—</strong>
+            <span id="portal-active-status" class="pill-badge">Active</span>
+          </div>
+        </div>
+        <button class="btn btn-glass btn-sm" type="button" onclick="portalSignOut()">Sign Out</button>
+      </div>
+
+      <div id="portal-pl-msg" class="alert-ok"></div>
+
+      <div class="tab-row">
+        <button id="portal-tab-xtream" class="tab-btn active" type="button" onclick="switchPortalPlMode('xtream')">Xtream Codes</button>
+        <button id="portal-tab-m3u" class="tab-btn" type="button" onclick="switchPortalPlMode('m3u')">M3U URL</button>
+      </div>
+
+      <form onsubmit="portalAddPlaylist(event)" style="margin-bottom:24px;">
+        <div class="field-group">
+          <label class="field-label" for="pl-name">Playlist Name</label>
+          <input class="aero-input" id="pl-name" placeholder="e.g. Living Room TV" required>
+        </div>
+
+        <div id="portal-fields-xtream">
+          <div class="field-group">
+            <label class="field-label" for="pl-url">Server URL</label>
+            <input class="aero-input" id="pl-url" placeholder="http://example.com:8080">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="pl-user">Username</label>
+              <input class="aero-input" id="pl-user" placeholder="Username">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pl-pass">Password</label>
+              <input class="aero-input" id="pl-pass" placeholder="Password">
+            </div>
+          </div>
+        </div>
+
+        <div id="portal-fields-m3u" style="display:none;">
+          <div class="field-group">
+            <label class="field-label" for="pl-m3u-url">M3U Playlist URL</label>
+            <input class="aero-input" id="pl-m3u-url" placeholder="http://example.com/get.php?...">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">+ Save Playlist to Device</button>
+      </form>
+
+      <h3 style="margin:0 0 8px;font-size:16px;">Saved Playlists</h3>
+      <div style="overflow-x:auto;">
+        <table class="pl-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Server / URL</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="portal-playlist-list">
+            <tr><td colspan="4" style="color:var(--muted);">No playlists added yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aero-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong data-brand>Koko Player</strong> • <span id="footer-merchant-name">Parasyte Inn</span>. Media player only — no content or playlists provided.</span>
+      <div class="footer-links">
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-launcher" type="button" onclick="toggleChatWidget()" title="Live Chat">💬</button>
+  <div class="chat-widget" id="chat-widget">
+    <div class="chat-head">
+      <span>💬 Koko Player Support</span>
+      <button type="button" onclick="toggleChatWidget()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg system">Need help finding your MAC or Device Key? Ask us!</div>
+    </div>
+    <form class="chat-foot" onsubmit="sendLiveChatMessage(event)">
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-visitor-name" placeholder="Name" style="padding:7px 10px;font-size:12.5px;">
+        <input class="aero-input" id="chat-visitor-mac" placeholder="MAC (optional)" style="padding:7px 10px;font-size:12.5px;">
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-input" placeholder="Type a message..." style="padding:8px 10px;font-size:13px;" required>
+        <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

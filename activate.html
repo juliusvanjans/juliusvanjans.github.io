@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koko Player — Activate Device</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="aero-nav-wrap">
+    <nav class="aero-nav">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Koko Player">
+        <span data-brand>Koko Player</span>
+      </a>
+      <button class="nav-toggle" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="playlists.html">Manage Playlists</a>
+        <a href="activate.html" class="active">Activate</a>
+        <a href="reseller.html">Reseller</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="page-header">
+      <div class="pill-badge">⚡ Instant MAC Activation</div>
+      <h1>Activate Your Device</h1>
+      <p>Every new device includes a 7-day free trial. Choose a 1-Year or Lifetime license to unlock permanent access.</p>
+    </section>
+
+    <section class="pricing-grid">
+      <div class="glass-card price-card">
+        <div>
+          <div class="pill-badge" style="margin-bottom:10px;">1-Year License</div>
+          <div class="price-amount" id="price-yearly">$7.99</div>
+          <p style="color:var(--muted);font-size:13.5px;margin:6px 0 14px;">Full activation for 1 device (MAC Address) for 12 months.</p>
+          <ul class="price-list">
+            <li>✓ Unlimited M3U &amp; Xtream Playlists</li>
+            <li>✓ Global Search, EPG &amp; Catchup</li>
+            <li>✓ Multi-Language Subtitles</li>
+          </ul>
+        </div>
+        <button class="btn btn-glass" type="button" onclick="openCheckoutModal('yearly')">Activate 1-Year</button>
+      </div>
+
+      <div class="glass-card price-card featured">
+        <div>
+          <div class="pill-badge" style="margin-bottom:10px;">★ Best Value • Lifetime</div>
+          <div class="price-amount" id="price-lifetime">$14.99</div>
+          <p style="color:var(--muted);font-size:13.5px;margin:6px 0 14px;">One-time payment. Never pay again on that device.</p>
+          <ul class="price-list">
+            <li>✓ Everything in 1-Year License</li>
+            <li>✓ Lifetime Updates &amp; Priority Support</li>
+            <li>✓ Instant MAC &amp; License Key Delivery</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="openCheckoutModal('lifetime')">Activate Lifetime</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="margin:0;font-size:19px;">Activate Koko Player</h3>
+        <button type="button" onclick="closeCheckoutModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);">✕</button>
+      </div>
+
+      <div id="co-partner-banner" class="alert-ok" style="display:none;"></div>
+      <div id="co-error" class="alert-err"></div>
+
+      <div id="co-form-box">
+        <div class="plan-pill-row">
+          <div id="co-plan-yearly" class="plan-pill active" onclick="selectCheckoutPlan('yearly')">
+            1-Year <span id="co-price-yearly">$7.99</span>
+          </div>
+          <div id="co-plan-lifetime" class="plan-pill" onclick="selectCheckoutPlan('lifetime')">
+            Lifetime <span id="co-price-lifetime">$14.99</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="co-mac">Device MAC Address</label>
+          <input class="aero-input" id="co-mac" placeholder="AA:BB:CC:11:22:33">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field-group">
+            <label class="field-label" for="co-dkey">Device Key</label>
+            <input class="aero-input" id="co-dkey" placeholder="6-digit key">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="co-ref">Partner Code (Optional)</label>
+            <input class="aero-input" id="co-ref" placeholder="Referral code">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="co-email">Receipt Email</label>
+          <input class="aero-input" id="co-email" type="email" placeholder="you@example.com">
+        </div>
+
+        <div class="tab-row">
+          <button id="co-tab-paypal" class="tab-btn active" type="button" onclick="setCheckoutMethod('paypal')">PayPal / Card</button>
+          <button id="co-tab-crypto" class="tab-btn" type="button" onclick="setCheckoutMethod('crypto')">Crypto (USDT)</button>
+        </div>
+
+        <div id="co-method-paypal">
+          <div id="paypal-buttons-container"></div>
+          <div id="co-demo-sandbox-box" style="display:none;">
+            <button id="btn-co-demo-pay" class="btn btn-primary" style="width:100%;" type="button" onclick="submitDemoActivation()">Complete Activation</button>
+          </div>
+        </div>
+
+        <div id="co-method-crypto" style="display:none;">
+          <p style="font-size:13px;color:var(--muted);margin:0 0 8px;">Send exact amount on <strong id="co-crypto-net">TRC20</strong> to:</p>
+          <div id="co-crypto-addr" style="background:#f1f5f9;padding:10px;border-radius:10px;font-family:Consolas,monospace;font-size:12.5px;word-break:break-all;margin-bottom:10px;">—</div>
+          <div class="field-group">
+            <label class="field-label" for="co-tx-hash">Transaction Hash (TXID)</label>
+            <input class="aero-input" id="co-tx-hash" placeholder="Paste TXID after sending">
+          </div>
+          <button id="btn-co-crypto-submit" class="btn btn-aqua" style="width:100%;" type="button" onclick="submitCryptoOrder()">Submit Crypto Payment</button>
+        </div>
+
+        <p style="margin:12px 0 0;font-size:11.5px;color:var(--muted);text-align:center;">
+          Processed securely by <strong id="co-merchant-name">Parasyte Inn</strong>.
+        </p>
+      </div>
+
+      <div id="co-receipt-box" style="display:none;text-align:center;">
+        <h3 id="co-rec-heading" style="color:var(--emerald);margin-top:0;">Device Activated!</h3>
+        <p id="co-rec-sub" style="font-size:14px;color:var(--muted);"></p>
+        <div class="glass-card" style="padding:14px;text-align:left;font-size:13.5px;margin:14px 0;">
+          <div><strong>MAC:</strong> <span id="co-rec-mac" style="font-family:Consolas,monospace;">—</span></div>
+          <div><strong>License Key:</strong> <span id="co-rec-key" style="font-family:Consolas,monospace;">—</span></div>
+          <div><strong>Order ID:</strong> <span id="co-rec-order">—</span></div>
+          <div><strong>Merchant:</strong> <span id="co-rec-merchant">Parasyte Inn</span></div>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="closeCheckoutModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="aero-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong data-brand>Koko Player</strong> • <span id="footer-merchant-name">Parasyte Inn</span>. Media player only — no content or playlists provided.</span>
+      <div class="footer-links">
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-launcher" type="button" onclick="toggleChatWidget()" title="Live Chat">💬</button>
+  <div class="chat-widget" id="chat-widget">
+    <div class="chat-head">
+      <span>💬 Koko Player Support</span>
+      <button type="button" onclick="toggleChatWidget()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg system">Questions about activation or PayPal/Crypto? Message us here!</div>
+    </div>
+    <form class="chat-foot" onsubmit="sendLiveChatMessage(event)">
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-visitor-name" placeholder="Name" style="padding:7px 10px;font-size:12.5px;">
+        <input class="aero-input" id="chat-visitor-mac" placeholder="MAC (optional)" style="padding:7px 10px;font-size:12.5px;">
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-input" placeholder="Type a message..." style="padding:8px 10px;font-size:13px;" required>
+        <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

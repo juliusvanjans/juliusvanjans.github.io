@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koko Player — Partner &amp; Reseller Portal</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { --card: var(--glass-strong); }
+    .res-shell { max-width: 1100px; margin: 0 auto; padding: 36px 20px 80px; }
+    .res-login-wrap { max-width: 460px; margin: 40px auto 70px; padding: 0 16px; }
+    .portal-panel {
+      background: linear-gradient(180deg, var(--glass-strong) 0%, var(--glass) 100%);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--shadow-glass);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid rgba(16,185,129,0.28); background: rgba(255,255,255,0.9); color: var(--text); font-size: 14px;
+    }
+    .full-width { width: 100%; }
+    .alert-error { padding: 10px 12px; border-radius: 10px; background: rgba(254,226,226,0.9); color: #991b1b; font-size: 13px; margin-bottom: 12px; }
+    .btn-secondary { background: rgba(255,255,255,0.85); border: 1px solid var(--border); color: var(--text); }
+    .res-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .res-kpi {
+      background: var(--card);
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--shadow-glass);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .res-kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
+    .res-kpi-val { font-size: 26px; font-weight: 800; margin-top: 6px; color: var(--emerald); }
+    .res-kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .ref-banner {
+      background: linear-gradient(135deg, rgba(209,250,229,0.75), rgba(224,242,254,0.75));
+      border: 1px solid rgba(16,185,129,0.32);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .ref-url-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: var(--emerald);
+      word-break: break-all;
+    }
+    .res-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+    @media (max-width: 900px) { .res-grid-2 { grid-template-columns: 1fr; } }
+    .res-table-wrap { overflow-x: auto; }
+    .res-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .res-table th, .res-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(16,185,129,0.16);
+      text-align: left;
+    }
+    .res-table th { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.5px; }
+    .pill-ok { background: rgba(16,185,129,0.18); color: #047857; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-exp { background: rgba(239,68,68,0.18); color: #b91c1c; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .res-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(11, 34, 28, 0.55); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+    }
+    .res-modal-card {
+      background: #ffffff; border: 1px solid #fff; border-radius: 20px;
+      padding: 24px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="aero-nav-wrap">
+    <nav class="aero-nav">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Koko Player">
+        <span data-brand>Koko Player</span>
+      </a>
+      <button class="nav-toggle" type="button" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="playlists.html">Manage Playlists</a>
+        <a href="activate.html">Activate</a>
+        <a href="reseller.html" class="active">Reseller</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <button type="button" id="btn-res-logout" class="btn btn-glass btn-sm" style="display:none;" onclick="resellerLogout()">Sign Out</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== 1. PARTNER LOGIN ==================== -->
+  <div id="res-login-view" class="res-login-wrap">
+    <div class="portal-panel">
+      <div style="text-align:center; margin-bottom:20px;">
+        <div class="pill-badge" style="margin-bottom:10px;">🤝 Official Partner &amp; Reseller Panel</div>
+        <h2 style="font-size:24px; margin:0 0 6px;">Provider Sign In</h2>
+        <p style="color:var(--muted); font-size:13.5px; margin:0;">Track your referral link commissions, activate customer MAC addresses with credits, and sync playlists.</p>
+      </div>
+      <form id="res-login-form" onsubmit="event.preventDefault(); resellerLogin();">
+        <div class="field">
+          <label for="res-login-user">Partner Username</label>
+          <input type="text" id="res-login-user" placeholder="Enter your partner username" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="res-login-pass">Password</label>
+          <input type="password" id="res-login-pass" placeholder="Enter your password" required autocomplete="current-password">
+        </div>
+        <div id="res-login-err" class="alert-error" style="display:none;"></div>
+        <button type="submit" id="btn-res-login" class="btn btn-primary full-width">Sign In to Partner Dashboard</button>
+      </form>
+      <p style="text-align:center; color:var(--muted); font-size:12.5px; margin-top:16px;">
+        Want to become an authorized reseller partner? <a href="contact.html" style="color:var(--emerald);font-weight:700;">Contact us here</a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 2. PARTNER DASHBOARD ==================== -->
+  <main id="res-dash-view" class="res-shell" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+      <div>
+        <h1 style="font-size:26px;">Welcome, <span id="res-brand-title">Partner</span></h1>
+        <p style="color:var(--muted); font-size:13px;">Self-service activation &amp; affiliate commission dashboard</p>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="loadResellerDashboard()">↻ Refresh Stats</button>
+    </div>
+
+    <!-- Referral Link Banner -->
+    <section class="ref-banner">
+      <div>
+        <div style="font-size:12px; font-weight:700; color:#c4b5fd; text-transform:uppercase; letter-spacing:0.6px;">Your Unique Commission Referral Link (<span id="res-comm-badge">25%</span> Per Sale)</div>
+        <p style="font-size:13px; color:var(--muted); margin:4px 0 10px;">Any customer who opens your link and buys a 1-Year or Lifetime activation automatically earns you <strong id="res-comm-inline">25%</strong> commission and unlocks their MAC instantly.</p>
+        <div class="ref-url-box">
+          <span id="res-referral-url">https://...</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyReferralLink()">Copy Link</button>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px; color:var(--muted); text-transform:uppercase;">Partner Code</div>
+        <div id="res-ref-code-display" style="font-family:Consolas,monospace; font-size:22px; font-weight:800; color:#60a5fa;">CODE</div>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="res-kpi-grid">
+      <div class="res-kpi">
+        <div class="res-kpi-label">Available Credits</div>
+        <div class="res-kpi-val" style="color:#60a5fa;" id="rk-credits">0</div>
+        <div class="res-kpi-sub">1 Credit = 1 Year • 2 Credits = Lifetime</div>
+      </div>
+      <div class="res-kpi">
+        <div class="res-kpi-label">Referred Website Sales</div>
+        <div class="res-kpi-val" id="rk-sales">0</div>
+        <div class="res-kpi-sub" id="rk-volume">$0.00 total sales volume</div>
+      </div>
+      <div class="res-kpi">
+        <div class="res-kpi-label">Unpaid Commission Owed</div>
+        <div class="res-kpi-val" style="color:#34d399;" id="rk-unpaid">$0.00</div>
+        <div class="res-kpi-sub" id="rk-earned-paid">Earned: $0.00 • Paid: $0.00</div>
+      </div>
+      <div class="res-kpi">
+        <div class="res-kpi-label">My Active Customer Devices</div>
+        <div class="res-kpi-val" style="color:#c4b5fd;" id="rk-devices">0</div>
+        <div class="res-kpi-sub">Activated via credits or referral link</div>
+      </div>
+    </section>
+
+    <!-- Split: Activate Customer MAC + Referred Commissions Table -->
+    <section class="res-grid-2">
+      <!-- Left: Instant MAC Activation with Credits (+ Optional Playlist Preload) -->
+      <div class="portal-panel">
+        <h3 style="font-size:18px; margin-bottom:6px;">⚡ Instant MAC Activation (Use Credits)</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">Activate a customer's TV/device immediately and optionally pre-load their playlist.</p>
+        <form id="res-activate-form" onsubmit="event.preventDefault(); resellerActivateMac();" novalidate>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="ra-mac">Customer MAC Address *</label>
+              <input type="text" id="ra-mac" placeholder="96:56:31:BA:6D:A1" style="font-family:Consolas,monospace; text-transform:uppercase;">
+            </div>
+            <div class="field">
+              <label for="ra-dkey">Device Key (Optional)</label>
+              <input type="text" id="ra-dkey" placeholder="6-digit key" style="font-family:Consolas,monospace;">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="ra-customer">Customer Name / Note</label>
+              <input type="text" id="ra-customer" placeholder="e.g. Client #104">
+            </div>
+            <div class="field">
+              <label for="ra-plan">Activation Plan *</label>
+              <select id="ra-plan">
+                <option value="yearly">1 Year Activation (1 Credit)</option>
+                <option value="lifetime">Lifetime Activation (2 Credits)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ra-pl-type">Pre-Load Playlist Now? (Optional)</label>
+            <select id="ra-pl-type" onchange="toggleResellerPreloadFields()">
+              <option value="">No — Activate MAC Only</option>
+              <option value="xtream">Yes — Push Xtream Codes Playlist</option>
+              <option value="m3u">Yes — Push M3U Playlist URL</option>
+            </select>
+          </div>
+
+          <div id="ra-pl-xtream" style="display:none;">
+            <div class="field">
+              <label for="ra-server">Xtream Server URL *</label>
+              <input type="url" id="ra-server" placeholder="http://your-panel.com:8080">
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="ra-user">Playlist Username *</label>
+                <input type="text" id="ra-user" placeholder="Username">
+              </div>
+              <div class="field">
+                <label for="ra-pass">Playlist Password *</label>
+                <input type="password" id="ra-pass" placeholder="Password">
+              </div>
+            </div>
+          </div>
+
+          <div id="ra-pl-m3u" style="display:none;">
+            <div class="field">
+              <label for="ra-m3u">M3U / M3U Plus URL *</label>
+              <input type="url" id="ra-m3u" placeholder="http://your-panel.com/get.php?...&type=m3u_plus">
+            </div>
+          </div>
+
+          <div id="ra-err" class="alert-error" style="display:none;"></div>
+          <div id="ra-ok" class="alert-info" style="display:none;"></div>
+          <button type="submit" id="btn-ra-submit" class="btn btn-primary full-width">Activate Customer MAC Now</button>
+        </form>
+      </div>
+
+      <!-- Right: Referred Website Sales & Commission History -->
+      <div class="portal-panel">
+        <h3 style="font-size:18px; margin-bottom:6px;">💰 Referred Website Sales &amp; Commissions</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">Orders completed by customers using your referral link or partner code.</p>
+        <div class="res-table-wrap">
+          <table class="res-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer MAC</th>
+                <th>Plan</th>
+                <th>Sale</th>
+                <th>Your Commission</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="res-tbody-orders">
+              <tr><td colspan="6" style="color:var(--muted); text-align:center; padding:22px;">No referred sales yet. Share your link above to start earning!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom: My Managed Customer Devices -->
+    <section class="portal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:18px;">📺 My Customer Devices</h3>
+          <p style="font-size:12px; color:var(--muted);">Manage playlists and check expiration dates for devices under your partner account.</p>
+        </div>
+        <input type="text" id="res-device-search" placeholder="Filter by MAC or customer name..." oninput="renderResellerDevices()" style="background:#0b0e14; border:1px solid var(--border); color:var(--text); padding:9px 13px; border-radius:8px; width:260px;">
+      </div>
+      <div class="res-table-wrap">
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th>MAC Address</th>
+              <th>Customer / Label</th>
+              <th>Status</th>
+              <th>Expires</th>
+              <th>Synced Playlists</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="res-tbody-devices">
+            <tr><td colspan="6" style="color:var(--muted); text-align:center; padding:22px;">No customer devices under your account yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: MANAGE CUSTOMER PLAYLISTS ==================== -->
+  <div id="res-pl-modal" class="res-modal-backdrop">
+    <div class="res-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-size:18px;">Manage Playlists — <span id="rpm-mac" style="font-family:Consolas,monospace; color:#60a5fa;"></span></h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeResellerPlaylistModal()">✕</button>
+      </div>
+      <div id="rpm-list" class="portal-playlist-list" style="margin-bottom:18px;"></div>
+
+      <h4 style="font-size:14px; margin-bottom:10px;">+ Push New Playlist to This Device</h4>
+      <div class="portal-mode-tabs">
+        <button type="button" id="rpm-tab-xtream" class="portal-mode-tab active" onclick="setRpmMode('xtream')">📡 Xtream Codes</button>
+        <button type="button" id="rpm-tab-m3u" class="portal-mode-tab" onclick="setRpmMode('m3u')">📄 M3U URL</button>
+      </div>
+      <form onsubmit="event.preventDefault(); submitRpmPlaylist();" novalidate>
+        <div class="field">
+          <label for="rpm-name">Playlist Name</label>
+          <input type="text" id="rpm-name" placeholder="e.g. Main VIP Server">
+        </div>
+        <div id="rpm-fields-xtream">
+          <div class="field">
+            <label for="rpm-url">Server URL *</label>
+            <input type="url" id="rpm-url" placeholder="http://panel-url.com:8080">
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="rpm-user">Username *</label>
+              <input type="text" id="rpm-user" placeholder="Username">
+            </div>
+            <div class="field">
+              <label for="rpm-pass">Password *</label>
+              <input type="password" id="rpm-pass" placeholder="Password">
+            </div>
+          </div>
+        </div>
+        <div id="rpm-fields-m3u" style="display:none;">
+          <div class="field">
+            <label for="rpm-m3u">M3U / M3U Plus URL *</label>
+            <input type="url" id="rpm-m3u" placeholder="http://panel-url.com/get.php?...&type=m3u_plus">
+          </div>
+        </div>
+        <div id="rpm-msg" class="alert-error" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary full-width">Push Playlist to Device</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="reseller.js"></script>
+</body>
+</html>

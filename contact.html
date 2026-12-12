@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koko Player — Contact Support</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="aero-nav-wrap">
+    <nav class="aero-nav">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Koko Player">
+        <span data-brand>Koko Player</span>
+      </a>
+      <button class="nav-toggle" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="playlists.html">Manage Playlists</a>
+        <a href="activate.html">Activate</a>
+        <a href="reseller.html">Reseller</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html" class="active">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="page-header">
+      <div class="pill-badge">✉️ Support &amp; Inquiries</div>
+      <h1>Contact Us</h1>
+      <p>Leave a message below for device activation help, reseller partnerships, or technical support.</p>
+    </section>
+
+    <section class="contact-grid">
+      <div class="glass-card">
+        <h3 style="margin-top:0;">Leave a Message</h3>
+        <div id="contact-feedback" class="alert-ok"></div>
+        <form onsubmit="submitContactForm(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="c-name">Your Name</label>
+              <input class="aero-input" id="c-name" placeholder="Full Name" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="c-email">Email Address</label>
+              <input class="aero-input" id="c-email" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="c-mac">Device MAC (Optional)</label>
+              <input class="aero-input" id="c-mac" placeholder="AA:BB:CC:11:22:33">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="c-subject">Subject</label>
+              <input class="aero-input" id="c-subject" placeholder="Activation / Setup / Reseller">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="c-message">Message</label>
+            <textarea class="aero-textarea" id="c-message" placeholder="How can we help?" required></textarea>
+          </div>
+          <button id="btn-contact-submit" class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+
+      <div class="glass-card">
+        <h3 style="margin-top:0;">Direct Channels</h3>
+        <div class="info-row">
+          <span>📧</span>
+          <div>
+            <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;">Email</div>
+            <a id="contact-email-link" href="mailto:support@kokoplayer.me" style="color:var(--emerald);font-weight:700;">support@kokoplayer.me</a>
+          </div>
+        </div>
+        <div class="info-row" id="contact-whatsapp-row" style="display:none;">
+          <span>📱</span>
+          <div>
+            <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;">WhatsApp</div>
+            <a id="contact-whatsapp-link" href="#" target="_blank" style="color:var(--emerald);font-weight:700;">Message on WhatsApp</a>
+          </div>
+        </div>
+        <div class="info-row" id="contact-telegram-row" style="display:none;">
+          <span>✈️</span>
+          <div>
+            <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;">Telegram</div>
+            <a id="contact-telegram-link" href="#" target="_blank" style="color:var(--emerald);font-weight:700;">Open Telegram</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <span>💬</span>
+          <div>
+            <div style="font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;">Live Chat</div>
+            <button type="button" onclick="toggleChatWidget()" style="background:none;border:none;padding:0;color:var(--emerald);font-weight:700;cursor:pointer;font-size:14px;">Open Chat Box →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aero-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong data-brand>Koko Player</strong> • <span id="footer-merchant-name">Parasyte Inn</span>. Media player only — no content or playlists provided.</span>
+      <div class="footer-links">
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-launcher" type="button" onclick="toggleChatWidget()" title="Live Chat">💬</button>
+  <div class="chat-widget" id="chat-widget">
+    <div class="chat-head">
+      <span>💬 Koko Player Support</span>
+      <button type="button" onclick="toggleChatWidget()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg system">Hi! Leave your question here for real-time support.</div>
+    </div>
+    <form class="chat-foot" onsubmit="sendLiveChatMessage(event)">
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-visitor-name" placeholder="Name" style="padding:7px 10px;font-size:12.5px;">
+        <input class="aero-input" id="chat-visitor-mac" placeholder="MAC (optional)" style="padding:7px 10px;font-size:12.5px;">
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-input" placeholder="Type a message..." style="padding:8px 10px;font-size:13px;" required>
+        <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

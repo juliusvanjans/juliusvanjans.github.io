@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koko Player — Download Apps</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="aero-nav-wrap">
+    <nav class="aero-nav">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Koko Player">
+        <span data-brand>Koko Player</span>
+      </a>
+      <button class="nav-toggle" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html" class="active">Apps</a>
+        <a href="playlists.html">Manage Playlists</a>
+        <a href="activate.html">Activate</a>
+        <a href="reseller.html">Reseller</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="page-header">
+      <div class="pill-badge">⬇ Multi-Device Downloads</div>
+      <h1>Download Koko Player</h1>
+      <p>Install on Windows, Amazon Firestick, Android TV, or Smart TVs and start your 7-day free trial immediately.</p>
+    </section>
+
+    <section class="dl-code-banner" style="margin-bottom: 24px;">
+      <div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--emerald);letter-spacing:0.6px;">Amazon Firestick &amp; Android TV</div>
+        <h3 style="margin:4px 0 4px;font-size:20px;">Downloader App Short Code</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--muted);">Open the <strong>Downloader</strong> app on your Firestick, enter this code, and press Go.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="dl-code-pill">
+          <span id="site-downloader-code">COMING SOON</span>
+        </div>
+        <button class="btn btn-glass btn-sm" type="button" onclick="copyDownloaderCode()">📋 Copy Code</button>
+      </div>
+    </section>
+
+    <section class="apps-grid">
+      <div class="glass-card app-card">
+        <div>
+          <div class="feature-icon">🪟</div>
+          <h3>Windows Desktop</h3>
+          <p>Full HD &amp; 4K player with EPG, Catchup, Global Search, and instant VLC fallback.</p>
+        </div>
+        <a id="link-dl-windows" href="#downloads" class="btn btn-primary">Download for Windows</a>
+      </div>
+
+      <div class="glass-card app-card">
+        <div>
+          <div class="feature-icon">🤖</div>
+          <h3>Android TV &amp; APK</h3>
+          <p>Direct APK install for Android TV boxes, Nvidia Shield, Google TV, and Android phones.</p>
+        </div>
+        <a id="link-dl-android" href="#downloads" class="btn btn-aqua">Download Android APK</a>
+      </div>
+
+      <div class="glass-card app-card">
+        <div>
+          <div class="feature-icon">🔥</div>
+          <h3>Amazon Firestick</h3>
+          <p>Install via Amazon Appstore or sideload using the Downloader code above.</p>
+        </div>
+        <a href="faq.html" class="btn btn-glass">View Firestick Guide</a>
+      </div>
+
+      <div class="glass-card app-card">
+        <div>
+          <div class="feature-icon">📺</div>
+          <h3>Samsung &amp; LG Smart TV</h3>
+          <p>Once installed on your TV, open Koko Player to get your MAC Address &amp; Device Key.</p>
+        </div>
+        <a href="playlists.html" class="btn btn-glass">Pair Your TV →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aero-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong data-brand>Koko Player</strong> • <span id="footer-merchant-name">Parasyte Inn</span>. Media player only — no content or playlists provided.</span>
+      <div class="footer-links">
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-launcher" type="button" onclick="toggleChatWidget()" title="Live Chat">💬</button>
+  <div class="chat-widget" id="chat-widget">
+    <div class="chat-head">
+      <span>💬 Koko Player Support</span>
+      <button type="button" onclick="toggleChatWidget()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg system">Need help installing on Firestick or Windows? Ask here!</div>
+    </div>
+    <form class="chat-foot" onsubmit="sendLiveChatMessage(event)">
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-visitor-name" placeholder="Name" style="padding:7px 10px;font-size:12.5px;">
+        <input class="aero-input" id="chat-visitor-mac" placeholder="MAC (optional)" style="padding:7px 10px;font-size:12.5px;">
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input class="aero-input" id="chat-input" placeholder="Type a message..." style="padding:8px 10px;font-size:13px;" required>
+        <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
