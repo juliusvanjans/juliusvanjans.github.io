@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   brandName: "Koko Player",
   tagline: "Next-Generation Media Player for Your Playlists",
   // Point this to your hosted License Manager URL when live (e.g. "https://license.yourdomain.com")
-  apiBaseUrl: "http://localhost:8095",
+  apiBaseUrl: "https://koko-license-server.onrender.com",
 
   // Support Contact
   supportEmail: "support@kokoplayer.me",
