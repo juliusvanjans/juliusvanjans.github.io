@@ -10,13 +10,13 @@ window.SITE_CONFIG = {
   apiBaseUrl: "http://localhost:8095",
 
   // Support Contact
-  supportEmail: "support@yourdomain.com",
+  supportEmail: "support@kokoplayer.me",
   whatsappUrl: "",   // Optional: e.g. "https://wa.me/1234567890"
   telegramUrl: "",   // Optional: e.g. "https://t.me/yourusername"
 
   // Download Links & Firestick Downloader Code (generated free at https://go.aftvnews.com)
-  windowsDownloadUrl: "#downloads",
-  androidApkUrl: "#downloads",
+  windowsDownloadUrl: "https://github.com/juliusvanjans/juliusvanjans.github.io/releases/latest/download/Koko_Player.zip",
+  androidApkUrl: "",
   downloaderCode: "COMING SOON",
 
   // Pricing Cards

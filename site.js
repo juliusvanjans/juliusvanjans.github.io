@@ -75,7 +75,16 @@ function applySiteConfig() {
   if (dlWin && CFG.windowsDownloadUrl) dlWin.href = CFG.windowsDownloadUrl;
 
   const dlAnd = document.getElementById("link-dl-android");
-  if (dlAnd && CFG.androidApkUrl) dlAnd.href = CFG.androidApkUrl;
+  if (dlAnd) {
+    if (CFG.androidApkUrl && CFG.androidApkUrl !== "#downloads") {
+      dlAnd.href = CFG.androidApkUrl;
+    } else {
+      dlAnd.href = "javascript:void(0)";
+      dlAnd.textContent = "Coming Soon";
+      dlAnd.style.opacity = "0.65";
+      dlAnd.style.pointerEvents = "none";
+    }
+  }
 
   const py = document.getElementById("price-yearly");
   if (py && CFG.yearlyPrice) py.textContent = CFG.yearlyPrice;
