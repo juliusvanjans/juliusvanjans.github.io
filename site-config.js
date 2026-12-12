@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   telegramUrl: "",   // Optional: e.g. "https://t.me/yourusername"
 
   // Download Links & Firestick Downloader Code (generated free at https://go.aftvnews.com)
-  windowsDownloadUrl: "https://github.com/juliusvanjans/juliusvanjans.github.io/releases/latest/download/Koko_Player.zip",
+  windowsDownloadUrl: "https://github.com/juliusvanjans/juliusvanjans.github.io/releases/latest/download/Koko_Player.exe",
   androidApkUrl: "",
   downloaderCode: "COMING SOON",
 
