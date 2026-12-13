@@ -407,7 +407,7 @@ async function initReferralAndCheckoutConfig() {
       if (document.getElementById("co-price-yearly")) document.getElementById("co-price-yearly").textContent = py;
       if (document.getElementById("co-price-lifetime")) document.getElementById("co-price-lifetime").textContent = pl;
 
-      const merch = data.merchant_statement_name || "Vengeance Inn";
+      const merch = data.merchant_statement_name || "Parasyte Inn";
       ["footer-merchant-name", "co-merchant-name", "co-rec-merchant"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = merch;
