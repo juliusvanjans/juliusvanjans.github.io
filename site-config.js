@@ -17,7 +17,7 @@ window.SITE_CONFIG = {
   // Download Links & Firestick Downloader Code (generated free at https://go.aftvnews.com)
   windowsDownloadUrl: "https://github.com/juliusvanjans/juliusvanjans.github.io/releases/latest/download/Koko_Player.exe",
   androidApkUrl: "https://github.com/juliusvanjans/koko-player-android/releases/latest/download/Koko_Player.apk",
-  downloaderCode: "COMING SOON",
+  downloaderCode: "1747801",
 
   // Pricing Cards
   yearlyPrice: "$7.99",
