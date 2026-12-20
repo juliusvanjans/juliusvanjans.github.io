@@ -31,11 +31,30 @@ function esc(s) {
 document.addEventListener("DOMContentLoaded", () => {
   applySiteConfig();
   prefillMacFromQrUrl();
+  restorePortalSession();
   initReferralAndCheckoutConfig();
   if (CHAT_SESSION_ID) {
     pollLiveChatMessages();
   }
 });
+
+async function restorePortalSession() {
+  if (!document.getElementById("portal-login-box")) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem("vip_portal_auth") || "null");
+    if (!saved || !saved.mac_address || !saved.device_key) return;
+    const res = await fetch(`${API}/api/v1/portal/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(saved),
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      PORTAL_AUTH = { mac_address: data.mac_address, device_key: saved.device_key };
+      renderPortalDashboard(data);
+    }
+  } catch (e) {}
+}
 
 function prefillMacFromQrUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -142,6 +161,7 @@ async function portalSignIn() {
     }
 
     PORTAL_AUTH = { mac_address: data.mac_address, device_key: dkey };
+    try { localStorage.setItem("vip_portal_auth", JSON.stringify(PORTAL_AUTH)); } catch (e) {}
     renderPortalDashboard(data);
   } catch (e) {
     errEl.textContent = e.message || "Could not connect to License Server.";
@@ -167,6 +187,10 @@ function renderPortalDashboard(data) {
   }
   document.getElementById("portal-active-status").innerHTML = statusHtml;
   renderPortalPlaylists(data.playlists || []);
+}
+
+function switchPortalPlMode(mode) {
+  return setPortalPlaylistMode(mode);
 }
 
 function setPortalPlaylistMode(mode) {
@@ -206,7 +230,8 @@ function renderPortalPlaylists(playlists) {
   }).join("");
 }
 
-async function portalAddPlaylist() {
+async function portalAddPlaylist(e) {
+  if (e && typeof e.preventDefault === "function") e.preventDefault();
   if (!PORTAL_AUTH) return;
   const msgEl = document.getElementById("portal-pl-msg");
   msgEl.style.display = "none";
@@ -277,6 +302,7 @@ async function refreshPortalPlaylists() {
 
 function portalSignOut() {
   PORTAL_AUTH = null;
+  try { localStorage.removeItem("vip_portal_auth"); } catch (e) {}
   document.getElementById("portal-dashboard-box").style.display = "none";
   document.getElementById("portal-login-box").style.display = "block";
 }
