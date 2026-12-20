@@ -30,11 +30,32 @@ function esc(s) {
 
 document.addEventListener("DOMContentLoaded", () => {
   applySiteConfig();
+  prefillMacFromQrUrl();
   initReferralAndCheckoutConfig();
   if (CHAT_SESSION_ID) {
     pollLiveChatMessages();
   }
 });
+
+function prefillMacFromQrUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const mac = (params.get("mac") || "").trim().toUpperCase();
+  const dkey = (params.get("dkey") || "").trim();
+  if (!mac) return;
+  const pMac = document.getElementById("portal-mac");
+  const pKey = document.getElementById("portal-dkey");
+  if (pMac) pMac.value = mac;
+  if (pKey && dkey) pKey.value = dkey;
+
+  const cMac = document.getElementById("co-mac");
+  const cKey = document.getElementById("co-dkey");
+  if (cMac) cMac.value = mac;
+  if (cKey && dkey) cKey.value = dkey;
+
+  if (document.getElementById("checkout-modal") && typeof openCheckoutModal === "function") {
+    openCheckoutModal("yearly");
+  }
+}
 
 function toggleMobileNav() {
   document.getElementById("nav-links")?.classList.toggle("open");
