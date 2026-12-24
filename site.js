@@ -65,6 +65,9 @@ function prefillMacFromQrUrl() {
   const pKey = document.getElementById("portal-dkey");
   if (pMac) pMac.value = mac;
   if (pKey && dkey) pKey.value = dkey;
+  if (pMac && pKey && dkey && typeof portalSignIn === "function") {
+    portalSignIn();
+  }
 
   const cMac = document.getElementById("co-mac");
   const cKey = document.getElementById("co-dkey");
@@ -183,7 +186,8 @@ function renderPortalDashboard(data) {
     const exp = data.expires_at ? `Expires: ${data.expires_at.slice(0, 10)} (${data.days_remaining ?? "?"}d left)` : "Lifetime";
     statusHtml = `<strong style="color:#34d399;">${tag}</strong> • ${esc(exp)}`;
   } else {
-    statusHtml = `<strong style="color:#fbbf24;">Not Activated Yet</strong> • You can still pre-load your playlist or start the 7-day trial in the app.`;
+    const actUrl = `activate.html?mac=${encodeURIComponent(data.mac_address)}&dkey=${encodeURIComponent(PORTAL_AUTH?.device_key || "")}`;
+    statusHtml = `<strong style="color:#fbbf24;">Not Activated Yet</strong> • Pre-load playlists below or <a href="${actUrl}" class="btn btn-primary btn-sm" style="margin-left:8px;padding:4px 12px;font-size:12px;">⚡ Pay / Activate</a>`;
   }
   document.getElementById("portal-active-status").innerHTML = statusHtml;
   renderPortalPlaylists(data.playlists || []);
@@ -203,31 +207,73 @@ function setPortalPlaylistMode(mode) {
   if (m3) m3.style.display = PORTAL_PL_MODE === "m3u" ? "block" : "none";
 }
 
+let PORTAL_PLAYLISTS = [];
+let EDITING_PLAYLIST_ID = null;
+
 function renderPortalPlaylists(playlists) {
+  PORTAL_PLAYLISTS = Array.isArray(playlists) ? playlists : [];
   const listEl = document.getElementById("portal-playlist-list");
-  if (!playlists || playlists.length === 0) {
+  if (PORTAL_PLAYLISTS.length === 0) {
     listEl.innerHTML = `<div class="empty-note">No playlists saved for this MAC yet. Add an Xtream Codes or M3U playlist on the right.</div>`;
     return;
   }
 
-  listEl.innerHTML = playlists.map(p => {
+  listEl.innerHTML = PORTAL_PLAYLISTS.map(p => {
     const ptype = (p.playlist_type || (p.m3u_url ? "m3u" : "xtream")).toLowerCase();
     const badge = ptype === "m3u"
       ? `<span class="pl-badge pl-badge-m3u">M3U</span>`
       : `<span class="pl-badge pl-badge-xtream">XTREAM</span>`;
     const meta = ptype === "m3u"
       ? esc(p.m3u_url || p.server_url)
-      : `${esc(p.server_url)} • User: ${esc(p.username)}`;
+      : `${esc(p.server_url)} &bull; User: ${esc(p.username)} &bull; Pass: ${esc(p.password || "")}`;
     return `
       <div class="pl-row">
-        <div style="min-width:0; overflow:hidden;">
+        <div style="min-width:0; flex:1;">
           ${badge}<strong>${esc(p.playlist_name)}</strong>
-          <div class="pl-meta" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${meta}</div>
+          <div class="pl-meta" style="word-break:break-all; white-space:normal;">${meta}</div>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="portalDeletePlaylist(${p.id})">Delete</button>
+        <div style="display:flex; gap:6px; flex-shrink:0;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="portalEditPlaylist(${p.id})">Edit</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="portalDeletePlaylist(${p.id})">Delete</button>
+        </div>
       </div>
     `;
   }).join("");
+}
+
+function portalEditPlaylist(id) {
+  const p = PORTAL_PLAYLISTS.find(item => String(item.id) === String(id));
+  if (!p) return;
+  EDITING_PLAYLIST_ID = p.id;
+  const ptype = (p.playlist_type || (p.m3u_url ? "m3u" : "xtream")).toLowerCase();
+  setPortalPlaylistMode(ptype);
+  const nameEl = document.getElementById("pl-name");
+  if (nameEl) nameEl.value = p.playlist_name || "";
+  if (ptype === "m3u") {
+    const m3uEl = document.getElementById("pl-m3u-url");
+    if (m3uEl) m3uEl.value = p.m3u_url || p.server_url || "";
+  } else {
+    const urlEl = document.getElementById("pl-url");
+    const userEl = document.getElementById("pl-user");
+    const passEl = document.getElementById("pl-pass");
+    if (urlEl) urlEl.value = p.server_url || "";
+    if (userEl) userEl.value = p.username || "";
+    if (passEl) passEl.value = p.password || "";
+  }
+  const submitBtn = document.querySelector("#portal-dashboard-box button[type='submit']");
+  if (submitBtn) submitBtn.textContent = "Save Changes";
+  nameEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function portalCancelEdit() {
+  EDITING_PLAYLIST_ID = null;
+  document.getElementById("pl-name").value = "";
+  if (document.getElementById("pl-url")) document.getElementById("pl-url").value = "";
+  if (document.getElementById("pl-user")) document.getElementById("pl-user").value = "";
+  if (document.getElementById("pl-pass")) document.getElementById("pl-pass").value = "";
+  if (document.getElementById("pl-m3u-url")) document.getElementById("pl-m3u-url").value = "";
+  const submitBtn = document.querySelector("#portal-dashboard-box button[type='submit']");
+  if (submitBtn) submitBtn.textContent = "+ Save Playlist to Device";
 }
 
 async function portalAddPlaylist(e) {
@@ -261,12 +307,23 @@ async function portalAddPlaylist(e) {
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "Could not save playlist.");
 
-    document.getElementById("pl-name").value = "";
-    if (document.getElementById("pl-url")) document.getElementById("pl-url").value = "";
-    if (document.getElementById("pl-user")) document.getElementById("pl-user").value = "";
-    if (document.getElementById("pl-pass")) document.getElementById("pl-pass").value = "";
-    if (document.getElementById("pl-m3u-url")) document.getElementById("pl-m3u-url").value = "";
-    msgEl.textContent = "Playlist saved! Click Sync or restart Koko Player on your device to load it.";
+    if (EDITING_PLAYLIST_ID !== null) {
+      await fetch(`${API}/api/v1/portal/playlists/delete`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mac_address: PORTAL_AUTH.mac_address,
+          device_key: PORTAL_AUTH.device_key,
+          playlist_id: EDITING_PLAYLIST_ID,
+        }),
+      });
+    }
+
+    const wasEditing = EDITING_PLAYLIST_ID !== null;
+    portalCancelEdit();
+    msgEl.textContent = wasEditing
+      ? "Playlist updated! Click Sync or restart Koko Player on your device to load it."
+      : "Playlist saved! Click Sync or restart Koko Player on your device to load it.";
     msgEl.style.display = "block";
     await refreshPortalPlaylists();
   } catch (e) {
