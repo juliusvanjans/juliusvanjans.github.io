@@ -525,10 +525,11 @@ async function initReferralAndCheckoutConfig() {
       }
 
       const banner = document.getElementById("co-partner-banner");
-      if (data.partner && banner) {
+      if (data.partner) {
         ACTIVE_REF_CODE = data.partner.ref_code;
-        banner.innerHTML = `🤝 Partner Referral Active: <strong>${esc(data.partner.brand_name)}</strong> (<span style="font-family:Consolas,monospace;">${esc(data.partner.ref_code)}</span>)`;
-        banner.style.display = "block";
+      }
+      if (banner) {
+        banner.style.display = "none";
       }
     }
   } catch (e) {}
@@ -546,8 +547,14 @@ function openCheckoutModal(plan = "yearly") {
     if (dkEl && !dkEl.value.trim()) dkEl.value = PORTAL_AUTH.device_key || "";
   }
   const refEl = document.getElementById("co-ref");
-  if (refEl && ACTIVE_REF_CODE && !refEl.value.trim()) {
-    refEl.value = ACTIVE_REF_CODE;
+  if (refEl) {
+    const refGroup = refEl.closest(".field-group") || refEl.parentElement;
+    if (ACTIVE_REF_CODE) {
+      refEl.value = "";
+      if (refGroup) refGroup.style.display = "none";
+    } else if (refGroup) {
+      refGroup.style.display = "";
+    }
   }
 
   selectCheckoutPlan(plan);
